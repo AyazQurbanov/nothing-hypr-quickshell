@@ -124,6 +124,8 @@ All keybinds in [`hypr/keybinds.lua`](hypr/keybinds.lua) use Latin physical keys
 | Shortcut | Action |
 | :--- | :--- |
 | `SUPER + Enter` | Open terminal (`kitty`) |
+| `SUPER + B` | Open browser (`helium-browser`) |
+| `SUPER + T` | Open messenger (`AyuGram Desktop`) |
 | `SUPER + E` | File manager (`thunar`) |
 | `SUPER + Space` / `SUPER + D` | Toggle App Launcher (`DesktopEntries`, `=calc`, `>cmd`) |
 | `SUPER + N` | Toggle Control Center (Wi-Fi, BT, DND, Dark/Light, Glyph sliders, MPRIS, CPU/RAM/TEMP) |
@@ -165,7 +167,7 @@ cd ~/nothing-hypr-quickshell
 # 1. Safe dry-run: inspect every planned symlink, package, and backup path
 ./install.sh --dry-run
 
-# 2. Opt-in package install + symlinks + automatic timestamped backup (~/.config/.backup-nothing-*)
+# 2. Opt-in package install (pacman + AUR: ttf-doto, helium-browser-bin, ayugram-desktop-bin) + symlinks + backup
 ./install.sh --install-packages
 
 # 3. Start Hyprland from TTY (Display Manager is never modified silently)

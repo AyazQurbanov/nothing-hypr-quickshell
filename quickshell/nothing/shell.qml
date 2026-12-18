@@ -97,7 +97,7 @@ ShellRoot {
 
     function testNormal(): void {
       SystemState.pushSyntheticNotification(
-        "Telegram",
+        "AyuGram",
         "Новое сообщение",
         "Проверка кириллицы в Nothing OS (Inter + JetBrains Mono).",
         false

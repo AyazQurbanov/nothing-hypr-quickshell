@@ -36,10 +36,10 @@
 
   const APPS = [
     { name: "Kitty Terminal", sub: "Терминал · JetBrains Mono (RU/EN)", kind: "APP" },
-    { name: "Firefox", sub: "Браузер · Wayland native", kind: "APP" },
+    { name: "Helium Browser", sub: "Браузер · helium-browser (SUPER+B)", kind: "APP" },
+    { name: "AyuGram Desktop", sub: "Мессенджер · Сообщения и каналы (SUPER+T)", kind: "APP" },
     { name: "Thunar", sub: "Файловый менеджер · GTK3", kind: "APP" },
     { name: "Настройки системы", sub: "Qt6 / GTK · Конфигурация темы и шрифтов", kind: "APP" },
-    { name: "Telegram", sub: "Мессенджер · Сообщения и каналы", kind: "APP" },
     { name: "Pavucontrol", sub: "Аудио микшер · PipeWire", kind: "APP" },
     { name: "Network Connections", sub: "Сеть · Wi-Fi и Ethernet профили", kind: "APP" },
     { name: "Satty Annotator", sub: "Редактор скриншотов · grim + slurp", kind: "APP" }
@@ -54,8 +54,8 @@
 
   const WORKSPACE_TITLES = {
     1: "kitty — hyprland.lua",
-    2: "Firefox — wiki.hypr.land",
-    3: "Telegram — Новое сообщение",
+    2: "Helium Browser — wiki.hypr.land",
+    3: "AyuGram — Новое сообщение",
     4: "",
     5: "Thunar — ~/Documents/dotfiles",
     6: "",
@@ -69,12 +69,14 @@
       title: "SHELL & APPS",
       items: [
         ["SUPER + ENTER", "Терминал (Kitty)"],
+        ["SUPER + B", "Браузер (Helium)"],
+        ["SUPER + T", "AyuGram Desktop"],
+        ["SUPER + E", "Файлы (Thunar)"],
         ["SUPER + SPACE", "App Launcher / Калькулятор"],
         ["SUPER + N", "Control Center"],
         ["SUPER + W", "Выбор обоев с превью"],
         ["SUPER + SHIFT + W", "Следующие обои (+OSD)"],
         ["SUPER + V", "История буфера (cliphist)"],
-        ["SUPER + /", "Эта справка клавиш"],
         ["SUPER + SHIFT + T", "Тема Dark / Light"]
       ]
     },
@@ -139,7 +141,7 @@
     toasts: [
       {
         id: 1,
-        app: "Telegram",
+        app: "AyuGram",
         title: "Новое сообщение",
         body: "Сборка EndeavourOS прошла успешно — проверь шрифты и раскладку RU/EN.",
         critical: false,
@@ -1147,7 +1149,7 @@
         } else if (act === "toast-ru") {
           state.ccOpen = false;
           pushToast(
-            "Telegram",
+            "AyuGram",
             "Кириллический стресс-тест",
             "Шрифт Inter и JetBrains Mono рендерят «ёжик, щука, съёмка» без tofu-квадратов.",
             false

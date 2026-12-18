@@ -43,10 +43,10 @@ Singleton {
 
   property var sampleApps: [
     { name: "Kitty Terminal", genericName: "Терминал", comment: "Fast GPU terminal with Cyrillic support", icon: "terminal", exec: ["kitty"] },
-    { name: "Firefox", genericName: "Браузер", comment: "Web Browser", icon: "globe", exec: ["firefox"] },
+    { name: "Helium Browser", genericName: "Браузер", comment: "Fast minimal Chromium browser", icon: "globe", exec: ["helium-browser"] },
+    { name: "AyuGram Desktop", genericName: "Мессенджер", comment: "Сообщения и каналы", icon: "message", exec: ["AyuGram"] },
     { name: "Thunar", genericName: "Файловый менеджер", comment: "Browse files and folders", icon: "folder", exec: ["thunar"] },
     { name: "Настройки системы", genericName: "Qt6 / GTK", comment: "Конфигурация темы и шрифтов", icon: "sliders", exec: ["qt6ct"] },
-    { name: "Telegram", genericName: "Мессенджер", comment: "Сообщения и каналы", icon: "message", exec: ["telegram-desktop"] },
     { name: "Pavucontrol", genericName: "Аудио микшер", comment: "PipeWire volume mixer", icon: "volume", exec: ["pavucontrol"] },
     { name: "Network Connections", genericName: "Сеть", comment: "Wi-Fi и Ethernet профили", icon: "wifi", exec: ["nm-connection-editor"] }
   ]
@@ -54,7 +54,7 @@ Singleton {
   property var sampleNotifications: [
     {
       id: 101,
-      appName: "Telegram",
+      appName: "AyuGram",
       summary: "Новое сообщение",
       body: "Сборка EndeavourOS прошла успешно — проверь шрифты и раскладку RU/EN.",
       critical: false,

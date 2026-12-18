@@ -4,12 +4,16 @@
 local MOD = "SUPER"
 local TERMINAL = "kitty"
 local FILE_MANAGER = "thunar"
+local BROWSER = "helium-browser"
+local MESSENGER = "AyuGram"
 local CTL = "$HOME/.config/nothing/scripts/nothing-ctl.sh"
 local QS = "qs -c nothing ipc call"
 
 -- Core applications
 hl.bind(MOD .. " + Return", hl.dsp.exec_cmd(TERMINAL))
 hl.bind(MOD .. " + E", hl.dsp.exec_cmd(FILE_MANAGER))
+hl.bind(MOD .. " + B", hl.dsp.exec_cmd(CTL .. " launch-browser " .. BROWSER))
+hl.bind(MOD .. " + T", hl.dsp.exec_cmd(CTL .. " launch-ayugram " .. MESSENGER))
 
 -- Quickshell Nothing surfaces
 hl.bind(MOD .. " + Space", hl.dsp.exec_cmd(QS .. " launcher toggle"))

@@ -39,12 +39,14 @@ PanelWindow {
       title: "SHELL & APPS",
       items: [
         { keys: "SUPER + ENTER", desc: "Терминал (Kitty)" },
+        { keys: "SUPER + B", desc: "Браузер (Helium)" },
+        { keys: "SUPER + T", desc: "AyuGram Desktop" },
+        { keys: "SUPER + E", desc: "Файлы (Thunar)" },
         { keys: "SUPER + SPACE", desc: "App Launcher / Калькулятор" },
         { keys: "SUPER + N", desc: "Control Center" },
         { keys: "SUPER + W", desc: "Выбор обоев с превью" },
         { keys: "SUPER + SHIFT + W", desc: "Следующие обои (+OSD)" },
         { keys: "SUPER + V", desc: "История буфера (cliphist)" },
-        { keys: "SUPER + /", desc: "Эта справка клавиш" },
         { keys: "SUPER + SHIFT + T", desc: "Тема Dark / Light" }
       ]
     },

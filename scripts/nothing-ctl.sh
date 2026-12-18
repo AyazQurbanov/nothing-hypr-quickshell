@@ -157,6 +157,26 @@ cmd_reload() {
   notify_msg "Nothing OS Reloaded" "Hyprland Lua + Quickshell restarted."
 }
 
+cmd_launch_browser() {
+  local bin="${1:-helium-browser}"
+  if command -v "$bin" >/dev/null 2>&1; then
+    exec "$bin"
+  fi
+  notify_msg "Helium Browser not installed" "Install via: yay -S helium-browser-bin"
+}
+
+cmd_launch_ayugram() {
+  local bin="${1:-AyuGram}"
+  if command -v "$bin" >/dev/null 2>&1; then
+    exec "$bin"
+  elif command -v AyuGram >/dev/null 2>&1; then
+    exec AyuGram
+  elif command -v ayugram-desktop >/dev/null 2>&1; then
+    exec ayugram-desktop
+  fi
+  notify_msg "AyuGram Desktop not installed" "Install via: yay -S ayugram-desktop-bin"
+}
+
 cmd_power() {
   local action="${1:-}"
   case "$action" in
@@ -187,9 +207,11 @@ main() {
     cliphist)          cmd_cliphist ;;
     lock)              cmd_lock ;;
     reload)            cmd_reload ;;
+    launch-browser)    cmd_launch_browser "${1:-}" ;;
+    launch-ayugram)    cmd_launch_ayugram "${1:-}" ;;
     power)             cmd_power "${1:-}" ;;
     *)
-      printf 'Usage: %s <vol-up|vol-down|vol-mute|mic-mute|bright-up|bright-down|screenshot-region|screenshot-full|cliphist|lock|reload|power>\n' "$0" >&2
+      printf 'Usage: %s <vol-up|vol-down|vol-mute|mic-mute|bright-up|bright-down|screenshot-region|screenshot-full|cliphist|lock|reload|launch-browser|launch-ayugram|power>\n' "$0" >&2
       exit 2
       ;;
   esac

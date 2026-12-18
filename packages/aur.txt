@@ -1,9 +1,13 @@
-# Optional AUR packages (yay / paru)
+# AUR packages (installed via yay / paru by `./install.sh --install-packages`)
 # Verify availability with: yay -Si <pkg> before installing.
 
 # Open-source OFL dot-matrix display font (Latin & digits ONLY — never Cyrillic).
 # If unavailable in AUR, download OFL font files from Google Fonts into ~/.local/share/fonts/
 ttf-doto
+
+# Primary desktop applications
+helium-browser-bin
+ayugram-desktop-bin
 
 # Optional alternative if official Arch `quickshell` lags behind a needed API:
 # quickshell-git

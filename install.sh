@@ -125,7 +125,7 @@ install_packages() {
   mapfile -t aur_pkgs < <(read_pkg_list "$aur_file")
 
   log_info "Official packages (${#pacman_pkgs[@]}): ${pacman_pkgs[*]}"
-  log_info "Optional AUR packages (${#aur_pkgs[@]}): ${aur_pkgs[*]:-none}"
+  log_info "AUR packages (${#aur_pkgs[@]}): ${aur_pkgs[*]:-none}"
 
   if [[ "$DRY_RUN" == "true" ]]; then
     log_plan "sudo pacman -S --needed ${pacman_pkgs[*]}"
@@ -155,7 +155,7 @@ install_packages() {
     elif command -v paru >/dev/null 2>&1; then
       paru -S --needed "${aur_pkgs[@]}"
     else
-      log_warn "Neither yay nor paru found; install AUR fonts manually (see docs/ENDEAVOUROS_BRINGUP.md)."
+      log_warn "Neither yay nor paru found; install AUR packages manually (ttf-doto, helium-browser-bin, ayugram-desktop-bin)."
     fi
   fi
 }
