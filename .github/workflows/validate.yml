@@ -1,0 +1,46 @@
+name: Validate Dotfiles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-checks:
+    name: Token Parity & Strict Dotfiles Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify single source of truth token parity
+        run: python3 scripts/sync_tokens.py --check
+
+      - name: Run strict cross-platform dotfiles validator
+        run: python3 .agents/skills/windows-dryrun-and-validate/scripts/validate_dotfiles.py --strict
+
+      - name: Check preview & renderer JavaScript syntax
+        run: |
+          node --check preview/app.js
+          node --check preview/tokens.js
+          node -e "const fs=require('fs'); new Function(fs.readFileSync('quickshell/nothing/modules/wallpaper/WallpaperRenderer.js','utf8').replace('.pragma library',''));"
+
+      - name: Check Bash scripts with ShellCheck
+        run: shellcheck install.sh uninstall.sh scripts/nothing-ctl.sh
+
+      - name: Check Hyprland Lua syntax with luac
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.4
+          luac5.4 -p hypr/*.lua

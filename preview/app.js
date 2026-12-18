@@ -1313,10 +1313,39 @@
     setTimeout(() => el("lock-input").focus(), 20);
   }
 
+  function applyInitialSceneFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const scene = (params.get("scene") || "").toLowerCase();
+    const clean = params.get("clean") === "1";
+    if (clean) {
+      const dock = document.querySelector(".dryrun-dock");
+      if (dock) dock.classList.add("hidden");
+    }
+    if (scene === "dark-cc" || scene === "control") {
+      state.isDark = true;
+      state.ccOpen = true;
+    } else if (scene === "wallpaper") {
+      state.isDark = true;
+      state.activeWallpaperId = "dot-horizon";
+      state.previewWallpaperId = "dot-horizon";
+      state.wallpaperSelectedIdx = 1;
+      state.wallpaperOpen = true;
+    } else if (scene === "light-launcher" || scene === "light") {
+      state.isDark = false;
+      state.launcherOpen = true;
+      state.launcherIndex = 3;
+    } else if (scene === "lock") {
+      state.isDark = true;
+      state.lockOpen = true;
+      state.lockPass = "nothing";
+    }
+  }
+
   initIcons();
   renderCheatSheet();
   updateClock();
   setInterval(updateClock, 15000);
   wireEvents();
+  applyInitialSceneFromUrl();
   renderAll();
 })();
