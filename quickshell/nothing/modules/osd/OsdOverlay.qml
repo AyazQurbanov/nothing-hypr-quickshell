@@ -37,6 +37,9 @@ PanelWindow {
     if (SystemState.osdKind === "layout") {
       return "dot";
     }
+    if (SystemState.osdKind === "wallpaper") {
+      return "wallpaper";
+    }
     return SystemState.osdMuted ? "volume-mute" : "volume";
   }
 

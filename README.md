@@ -96,6 +96,8 @@ python .agents/skills/windows-dryrun-and-validate/scripts/validate_dotfiles.py -
 | `SUPER + E` | File manager (`thunar`) |
 | `SUPER + Space` / `SUPER + D` | Toggle Quickshell App Launcher (`=calc`, `>cmd`) |
 | `SUPER + N` | Toggle Control Center |
+| `SUPER + W` | Toggle Wallpaper Studio popup with live previews (`~/Pictures/Wallpapers` + 6 Nothing presets) |
+| `SUPER + Shift + W` | Quick-cycle next wallpaper with OSD indicator |
 | `SUPER + V` | Clipboard history (`cliphist` mode in Launcher) |
 | `SUPER + /` | Toggle bilingual Keybind Cheat Sheet |
 | `SUPER + Shift + T` | Toggle Nothing OLED Dark / Crisp Light theme |

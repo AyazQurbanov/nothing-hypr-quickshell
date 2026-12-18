@@ -396,10 +396,18 @@ PanelWindow {
         }
       }
 
-      // Quick Actions Footer (Screenshot / Lock / Power)
+      // Quick Actions Footer (Wallpapers / Screenshot / Lock / Power)
       RowLayout {
         Layout.fillWidth: true
         spacing: Theme.spaceSm
+
+        PillButton {
+          Layout.fillWidth: true
+          iconName: "wallpaper"
+          label: "Обои"
+          implicitHeight: 36
+          onClicked: Config.toggleWallpaperPicker()
+        }
 
         PillButton {
           Layout.fillWidth: true
@@ -426,7 +434,7 @@ PanelWindow {
         PillButton {
           iconName: "power"
           danger: true
-          implicitWidth: 42
+          implicitWidth: 40
           implicitHeight: 36
           paddingH: 0
           paddingV: 0

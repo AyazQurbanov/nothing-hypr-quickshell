@@ -7,3 +7,4 @@ singleton NetworkService 1.0 NetworkService.qml
 singleton BluetoothService 1.0 BluetoothService.qml
 singleton SysStatsService 1.0 SysStatsService.qml
 singleton SystemState 1.0 SystemState.qml
+singleton WallpaperService 1.0 WallpaperService.qml

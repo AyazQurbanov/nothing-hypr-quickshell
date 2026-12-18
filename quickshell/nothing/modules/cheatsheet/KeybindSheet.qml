@@ -41,6 +41,8 @@ PanelWindow {
         { keys: "SUPER + ENTER", desc: "Терминал (Kitty)" },
         { keys: "SUPER + SPACE", desc: "App Launcher / Калькулятор" },
         { keys: "SUPER + N", desc: "Control Center" },
+        { keys: "SUPER + W", desc: "Выбор обоев с превью" },
+        { keys: "SUPER + SHIFT + W", desc: "Следующие обои (+OSD)" },
         { keys: "SUPER + V", desc: "История буфера (cliphist)" },
         { keys: "SUPER + /", desc: "Эта справка клавиш" },
         { keys: "SUPER + SHIFT + T", desc: "Тема Dark / Light" }

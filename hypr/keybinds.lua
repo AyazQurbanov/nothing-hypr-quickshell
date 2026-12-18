@@ -15,6 +15,8 @@ hl.bind(MOD .. " + E", hl.dsp.exec_cmd(FILE_MANAGER))
 hl.bind(MOD .. " + Space", hl.dsp.exec_cmd(QS .. " launcher toggle"))
 hl.bind(MOD .. " + D", hl.dsp.exec_cmd(QS .. " launcher toggle"))
 hl.bind(MOD .. " + N", hl.dsp.exec_cmd(QS .. " controlCenter toggle"))
+hl.bind(MOD .. " + W", hl.dsp.exec_cmd(QS .. " wallpaper toggle"))
+hl.bind(MOD .. " + SHIFT + W", hl.dsp.exec_cmd(QS .. " wallpaper next"))
 hl.bind(MOD .. " + slash", hl.dsp.exec_cmd(QS .. " cheatsheet toggle"))
 hl.bind(MOD .. " + SHIFT + T", hl.dsp.exec_cmd(QS .. " theme toggle"))
 

@@ -12,8 +12,9 @@
 </head>
 <body>
   <div id="desktop" class="desktop">
-    <!-- Procedural Nothing OS Wallpaper (mirrors Wallpaper.qml) -->
+    <!-- Procedural Nothing OS Wallpaper + optional custom image (mirrors Wallpaper.qml) -->
     <canvas id="wallpaper-canvas" class="wallpaper-canvas" aria-hidden="true"></canvas>
+    <img id="wallpaper-image" class="wallpaper-image hidden" alt="" aria-hidden="true">
 
     <!-- Floating Modular Top Bar (mirrors TopBar.qml) -->
     <header class="top-bar" aria-label="Quickshell Top Bar">
@@ -113,7 +114,7 @@
           </div>
         </div>
         <div class="spec-footer">
-          <span>Нажми <code>Alt+C</code> (Control Center), <code>Alt+Space</code> (Launcher), <code>Alt+L</code> (Lock), <code>Alt+/</code> (Keybinds) или кликай по док-панели внизу.</span>
+          <span>Нажми <code>Alt+W</code> (Обои), <code>Alt+C</code> (Control Center), <code>Alt+Space</code> (Launcher), <code>Alt+L</code> (Lock), <code>Alt+/</code> (Keybinds) или кликай по док-панели внизу.</span>
         </div>
       </section>
     </main>
@@ -215,6 +216,7 @@
       </div>
 
       <div class="cc-actions-row">
+        <button id="cc-wall-btn" class="pill-btn action-pill" type="button">Обои</button>
         <button id="cc-shot-btn" class="pill-btn action-pill" type="button">Снимок</button>
         <button id="cc-lock-btn" class="pill-btn action-pill" type="button">Блок</button>
         <button id="cc-power-btn" class="pill-btn icon-only danger" type="button" title="Power action"></button>
@@ -250,6 +252,35 @@
         </div>
         <div id="cheatsheet-body" class="cheatsheet-body"></div>
         <div class="sheet-footer mono-micro">PRESS ESC TO CLOSE</div>
+      </section>
+    </div>
+
+    <!-- Wallpaper Studio Popup (mirrors WallpaperPicker.qml, triggered by SUPER+W / Alt+W) -->
+    <div id="wallpaper-backdrop" class="wallpaper-backdrop hidden">
+      <section id="wallpaper-modal" class="nothing-card wallpaper-modal" role="dialog" aria-label="Wallpaper Studio">
+        <div class="cc-header">
+          <div class="wp-title-group">
+            <span id="wp-head-icon" class="icon-slot"></span>
+            <span id="wp-count-label" class="mono-micro">( WALLPAPER STUDIO · 6 )</span>
+          </div>
+          <div class="cc-header-actions">
+            <label class="pill-btn mini-pill wp-upload-label" title="Добавить локальную картинку (dry-run)">
+              + ФОТО
+              <input id="wp-file-input" type="file" accept="image/*" class="hidden">
+            </label>
+            <button id="wp-theme-btn" class="pill-btn mini-pill" type="button">DARK</button>
+            <button id="wp-close-btn" class="pill-btn icon-only ghost" type="button" aria-label="Close Wallpaper Picker"></button>
+          </div>
+        </div>
+        <div id="wallpaper-grid" class="wallpaper-grid" role="listbox" aria-label="Wallpaper Presets"></div>
+        <div class="launcher-divider"></div>
+        <div class="wp-footer">
+          <span class="mono-micro wp-hints">←/→ PREVIEW · 1–6 JUMP · ENTER APPLY · ESC CANCEL</span>
+          <div class="wp-footer-actions">
+            <button id="wp-cancel-btn" class="pill-btn mini-pill ghost" type="button">Отмена</button>
+            <button id="wp-apply-btn" class="pill-btn mini-pill active" type="button">Применить</button>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -300,6 +331,7 @@
       <span id="red-budget-pill" class="budget-pill">RED · 1/3</span>
       <button class="dock-btn" data-act="cc" type="button">Control</button>
       <button class="dock-btn" data-act="launcher" type="button">Launcher</button>
+      <button class="dock-btn" data-act="wallpaper" type="button">Wallpapers</button>
       <button class="dock-btn" data-act="toast-ru" type="button">+RU Toast</button>
       <button class="dock-btn" data-act="toast-crit" type="button">+Critical</button>
       <button class="dock-btn" data-act="osd-mic" type="button">Mic Mute</button>

@@ -200,6 +200,20 @@ Canvas {
       ctx.moveTo(s * 0.74, s * 0.26);
       ctx.lineTo(s * 0.26, s * 0.74);
       ctx.stroke();
+    } else if (name === "wallpaper") {
+      ctx.beginPath();
+      ctx.rect(s * 0.14, s * 0.22, s * 0.72, s * 0.56);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(s * 0.36, s * 0.42, s * 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(s * 0.20, s * 0.72);
+      ctx.lineTo(s * 0.46, s * 0.48);
+      ctx.lineTo(s * 0.62, s * 0.62);
+      ctx.lineTo(s * 0.74, s * 0.50);
+      ctx.lineTo(s * 0.84, s * 0.72);
+      ctx.stroke();
     } else if (name === "battery" || name === "battery-charging") {
       ctx.beginPath();
       ctx.rect(s * 0.12, s * 0.28, s * 0.68, s * 0.44);

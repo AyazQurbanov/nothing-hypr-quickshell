@@ -21,8 +21,18 @@
     pause: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4.2" y="3.2" width="2.6" height="9.6" rx="0.8"/><rect x="9.2" y="3.2" width="2.6" height="9.6" rx="0.8"/></svg>',
     prev: '<svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.2" y="3.8" width="1.8" height="8.4" rx="0.6"/><path d="M12.4 3.8 6.1 8l6.3 4.2Z"/></svg>',
     next: '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3.6 3.8 9.9 8l-6.3 4.2Z"/><rect x="11" y="3.8" width="1.8" height="8.4" rx="0.6"/></svg>',
-    power: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3.8a5 5 0 1 0 6 0M8 2.2v5"/></svg>'
+    power: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3.8a5 5 0 1 0 6 0M8 2.2v5"/></svg>',
+    wallpaper: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.2" width="12" height="9.6" rx="1.6"/><circle cx="5.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/><path d="M3 11.4 7.2 7.5l2.5 2.4 1.8-1.8 1.5 1.7"/></svg>'
   };
+
+  const WALLPAPER_PRESETS = [
+    { id: "glyph-rings", indexLabel: "01", title: "Glyph Rings", subtitle: "Концентрические кольца", kind: "procedural", imageUrl: "" },
+    { id: "dot-horizon", indexLabel: "02", title: "Dot Horizon", subtitle: "Точечная волна", kind: "procedural", imageUrl: "" },
+    { id: "matrix-grid", indexLabel: "03", title: "Matrix Grid", subtitle: "Инженерная сетка", kind: "procedural", imageUrl: "" },
+    { id: "radial-pulse", indexLabel: "04", title: "Radial Pulse", subtitle: "Акустический импульс", kind: "procedural", imageUrl: "" },
+    { id: "diagonal-scan", indexLabel: "05", title: "Diagonal Scan", subtitle: "Диагональный растр", kind: "procedural", imageUrl: "" },
+    { id: "pure-oled", indexLabel: "06", title: "Pure OLED", subtitle: "Чистый минимализм", kind: "procedural", imageUrl: "" }
+  ];
 
   const APPS = [
     { name: "Kitty Terminal", sub: "Терминал · JetBrains Mono (RU/EN)", kind: "APP" },
@@ -61,6 +71,8 @@
         ["SUPER + ENTER", "Терминал (Kitty)"],
         ["SUPER + SPACE", "App Launcher / Калькулятор"],
         ["SUPER + N", "Control Center"],
+        ["SUPER + W", "Выбор обоев с превью"],
+        ["SUPER + SHIFT + W", "Следующие обои (+OSD)"],
         ["SUPER + V", "История буфера (cliphist)"],
         ["SUPER + /", "Эта справка клавиш"],
         ["SUPER + SHIFT + T", "Тема Dark / Light"]
@@ -117,6 +129,11 @@
     launcherClipMode: false,
     launcherIndex: 0,
     sheetOpen: false,
+    wallpaperOpen: false,
+    wallpapers: WALLPAPER_PRESETS.slice(),
+    activeWallpaperId: "glyph-rings",
+    previewWallpaperId: "",
+    wallpaperSelectedIdx: 0,
     lockOpen: false,
     lockPass: "",
     toasts: [
@@ -206,17 +223,7 @@
     container.innerHTML = html;
   }
 
-  function drawWallpaper() {
-    const canvas = el("wallpaper-canvas");
-    if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    const ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
+  function drawWallpaperPreset(ctx, w, h, presetId, isThumb) {
     const cs = getComputedStyle(document.documentElement);
     const bg = cs.getPropertyValue("--color-bg-void").trim();
     const dot = cs.getPropertyValue("--color-dot-grid").trim();
@@ -224,51 +231,333 @@
     const strong = cs.getPropertyValue("--color-border-strong").trim();
     const marker = cs.getPropertyValue("--color-text-secondary").trim();
 
+    ctx.save();
+    ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = dot;
-    ctx.globalAlpha = state.isDark ? 0.58 : 0.68;
-    for (let y = 11; y < h; y += 22) {
-      for (let x = 11; x < w; x += 22) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1.0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
 
     const cx = w * 0.5;
     const cy = h * 0.52;
     const unit = Math.min(w, h);
-    const radii = [unit * 0.14, unit * 0.24, unit * 0.34, unit * 0.44];
-    ctx.globalAlpha = state.isDark ? 0.72 : 0.85;
-    radii.forEach((r, idx) => {
-      ctx.beginPath();
-      ctx.strokeStyle = idx === 1 ? strong : hairline;
-      ctx.lineWidth = idx === 1 ? 1.25 : 1.0;
-      ctx.setLineDash(idx === 2 ? [4, 8] : []);
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-    ctx.setLineDash([]);
 
-    ctx.globalAlpha = state.isDark ? 0.44 : 0.56;
-    const arcR = unit * 0.29;
-    for (let s = 0; s < 16; s++) {
-      const ang = -Math.PI * 0.42 + s * 0.055;
+    if (presetId === "dot-horizon") {
+      const step = isThumb ? 7 : 18;
+      for (let y = step * 0.5; y < h; y += step) {
+        const ny = y / h;
+        for (let x = step * 0.5; x < w; x += step) {
+          const nx = x / w;
+          const wave = 0.58 + Math.sin(nx * Math.PI * 2 - 0.5) * 0.08 + Math.cos(nx * Math.PI * 4) * 0.025;
+          const dist = Math.abs(ny - wave);
+          const below = ny >= wave;
+          const r = below ? Math.max(0.7, (2.6 - dist * 5.2) * (isThumb ? 0.55 : 1.0)) : (isThumb ? 0.45 : 0.8);
+          ctx.globalAlpha = below
+            ? Math.max(0.14, Math.min(0.88, 0.88 - dist * 1.9))
+            : (state.isDark ? 0.24 : 0.32);
+          ctx.fillStyle = dist < 0.06 ? marker : (below ? strong : dot);
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 0.65;
+      ctx.strokeStyle = hairline;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.arc(cx + Math.cos(ang) * arcR, cy + Math.sin(ang) * arcR, 1.8, 0, Math.PI * 2);
-      ctx.fillStyle = strong;
+      ctx.moveTo(w * 0.08, h * 0.58);
+      ctx.lineTo(w * 0.92, h * 0.58);
+      ctx.stroke();
+    } else if (presetId === "matrix-grid") {
+      const cell = isThumb ? 18 : 64;
+      ctx.strokeStyle = hairline;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = state.isDark ? 0.44 : 0.58;
+      for (let gx = cell; gx < w; gx += cell) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = cell; gy < h; gy += cell) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = marker;
+      ctx.globalAlpha = 0.72;
+      const arm = isThumb ? 3 : 7;
+      for (let ix = cell; ix < w; ix += cell * 2) {
+        for (let iy = cell; iy < h; iy += cell * 2) {
+          ctx.beginPath();
+          ctx.moveTo(ix - arm, iy);
+          ctx.lineTo(ix + arm, iy);
+          ctx.moveTo(ix, iy - arm);
+          ctx.lineTo(ix, iy + arm);
+          ctx.stroke();
+        }
+      }
+      ctx.strokeStyle = strong;
+      ctx.globalAlpha = 0.75;
+      ctx.strokeRect(cx - w * 0.21, cy - h * 0.21, w * 0.42, h * 0.42);
+    } else if (presetId === "radial-pulse") {
+      const rings = isThumb ? 7 : 11;
+      const maxR = unit * 0.46;
+      for (let ri = 1; ri <= rings; ri++) {
+        const frac = ri / rings;
+        const rr = maxR * frac;
+        const dots = Math.max(12, Math.round(ri * (isThumb ? 8 : 12)));
+        const rad = (ri % 3 === 0 ? 2.1 : 1.25) * (isThumb ? 0.6 : 1.0);
+        ctx.fillStyle = ri % 3 === 0 ? marker : strong;
+        ctx.globalAlpha = Math.max(0.18, 0.85 - frac * 0.55);
+        for (let di = 0; di < dots; di++) {
+          const a = (di / dots) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 0.7;
+      ctx.beginPath();
+      ctx.arc(cx, cy, isThumb ? 2.2 : 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = marker;
+      ctx.fill();
+    } else if (presetId === "diagonal-scan") {
+      const step = isThumb ? 7 : 18;
+      for (let dy = step * 0.5; dy < h; dy += step) {
+        for (let dx = step * 0.5; dx < w; dx += step) {
+          const diag = Math.abs(dx / w - dy / h);
+          const inBand = diag < 0.24;
+          ctx.globalAlpha = inBand ? Math.max(0.22, 0.82 - diag * 2.4) : (state.isDark ? 0.20 : 0.28);
+          ctx.fillStyle = inBand ? strong : dot;
+          const dr = inBand ? (isThumb ? 1.15 : 2.1) : (isThumb ? 0.55 : 0.9);
+          ctx.beginPath();
+          ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 0.72;
+      ctx.strokeStyle = strong;
+      ctx.lineWidth = 1;
+      const offset = w * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(offset, 0);
+      ctx.lineTo(w, h - offset * (h / w));
+      ctx.moveTo(0, offset * (h / w));
+      ctx.lineTo(w - offset, h);
+      ctx.stroke();
+    } else if (presetId === "pure-oled") {
+      const pad = isThumb ? 10 : 32;
+      ctx.strokeStyle = hairline;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.55;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.strokeStyle = marker;
+      ctx.globalAlpha = 0.75;
+      const cLen = isThumb ? 5 : 14;
+      [
+        [pad, pad, 1, 1],
+        [w - pad, pad, -1, 1],
+        [pad, h - pad, 1, -1],
+        [w - pad, h - pad, -1, -1]
+      ].forEach(([px, py, sx, sy]) => {
+        ctx.beginPath();
+        ctx.moveTo(px, py + sy * cLen);
+        ctx.lineTo(px, py);
+        ctx.lineTo(px + sx * cLen, py);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath();
+      ctx.arc(cx, cy, isThumb ? 1.5 : 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = marker;
+      ctx.fill();
+    } else {
+      // glyph-rings (default)
+      const step = isThumb ? 9 : 22;
+      ctx.fillStyle = dot;
+      ctx.globalAlpha = state.isDark ? 0.58 : 0.68;
+      for (let y = step * 0.5; y < h; y += step) {
+        for (let x = step * 0.5; x < w; x += step) {
+          ctx.beginPath();
+          ctx.arc(x, y, isThumb ? 0.65 : 1.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      const radii = [unit * 0.14, unit * 0.24, unit * 0.34, unit * 0.44];
+      ctx.globalAlpha = state.isDark ? 0.72 : 0.85;
+      radii.forEach((r, idx) => {
+        ctx.beginPath();
+        ctx.strokeStyle = idx === 1 ? strong : hairline;
+        ctx.lineWidth = idx === 1 ? (isThumb ? 1.0 : 1.25) : 1.0;
+        ctx.setLineDash(idx === 2 ? (isThumb ? [2, 4] : [4, 8]) : []);
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.globalAlpha = state.isDark ? 0.46 : 0.58;
+      const arcR = unit * 0.29;
+      for (let s = 0; s < 16; s++) {
+        const ang = -Math.PI * 0.42 + s * 0.055;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * arcR, cy + Math.sin(ang) * arcR, isThumb ? 1.1 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = strong;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 0.72;
+      ctx.beginPath();
+      ctx.arc(cx + radii[1], cy, isThumb ? 1.4 : 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = marker;
       ctx.fill();
     }
 
-    // Pure monochrome calibration dot (reserves Nothing Red strictly for live alerts)
-    ctx.globalAlpha = 0.7;
-    ctx.beginPath();
-    ctx.arc(cx + radii[1], cy, 2.5, 0, Math.PI * 2);
-    ctx.fillStyle = marker;
-    ctx.fill();
     ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function getEffectiveWallpaper() {
+    const id = state.previewWallpaperId || state.activeWallpaperId;
+    return state.wallpapers.find(w => w.id === id) || state.wallpapers[0];
+  }
+
+  function drawWallpaper() {
+    const canvas = el("wallpaper-canvas");
+    const img = el("wallpaper-image");
+    if (!canvas) return;
+
+    const current = getEffectiveWallpaper();
+    if (current && current.kind === "image" && current.imageUrl) {
+      if (img) {
+        img.src = current.imageUrl;
+        img.classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (img) {
+      img.classList.add("hidden");
+    }
+    const dpr = window.devicePixelRatio || 1;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWallpaperPreset(ctx, w, h, current ? current.id : "glyph-rings", false);
+  }
+
+  function renderWallpaperPicker() {
+    const grid = el("wallpaper-grid");
+    if (!grid) return;
+    el("wp-count-label").textContent = `( WALLPAPER STUDIO · ${state.wallpapers.length} )`;
+    el("wp-theme-btn").textContent = state.isDark ? "DARK" : "LIGHT";
+
+    grid.innerHTML = "";
+    state.wallpapers.forEach((wp, idx) => {
+      const isSelected = idx === state.wallpaperSelectedIdx;
+      const isActive = wp.id === state.activeWallpaperId;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "wp-card" + (isSelected ? " selected" : "");
+      card.setAttribute("role", "option");
+      card.setAttribute("aria-selected", String(isSelected));
+
+      const mediaHtml = wp.kind === "image"
+        ? `<img class="wp-thumb-img" src="${wp.imageUrl}" alt="${wp.title}">`
+        : `<canvas class="wp-thumb-canvas" width="220" height="124"></canvas>`;
+
+      card.innerHTML = `
+        <div class="wp-thumb-box">
+          ${mediaHtml}
+          <span class="dot-display wp-badge">${wp.indexLabel}</span>
+          ${isActive ? '<span class="wp-active-badge">ACTIVE</span>' : ""}
+        </div>
+        <div class="wp-card-meta">
+          <div class="wp-card-title">${wp.title}</div>
+          <div class="wp-card-sub">${wp.subtitle}</div>
+        </div>
+      `;
+
+      if (wp.kind !== "image") {
+        const c = card.querySelector("canvas");
+        const ctx = c.getContext("2d");
+        drawWallpaperPreset(ctx, c.width, c.height, wp.id, true);
+      }
+
+      card.addEventListener("mouseenter", () => {
+        if (state.wallpaperSelectedIdx !== idx) {
+          state.wallpaperSelectedIdx = idx;
+          state.previewWallpaperId = wp.id;
+          drawWallpaper();
+          grid.querySelectorAll(".wp-card").forEach((node, nIdx) => {
+            node.classList.toggle("selected", nIdx === idx);
+          });
+        }
+      });
+
+      card.addEventListener("click", () => {
+        state.wallpaperSelectedIdx = idx;
+        applySelectedWallpaper();
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function openWallpaperPicker() {
+    const opening = !state.wallpaperOpen;
+    state.ccOpen = false;
+    state.launcherOpen = false;
+    state.sheetOpen = false;
+    state.wallpaperOpen = opening;
+    if (opening) {
+      const curIdx = state.wallpapers.findIndex(w => w.id === state.activeWallpaperId);
+      state.wallpaperSelectedIdx = curIdx >= 0 ? curIdx : 0;
+      state.previewWallpaperId = state.wallpapers[state.wallpaperSelectedIdx].id;
+    } else {
+      state.previewWallpaperId = "";
+    }
+    renderAll();
+  }
+
+  function closeWallpaperPicker(cancel) {
+    if (cancel) {
+      state.previewWallpaperId = "";
+    }
+    state.wallpaperOpen = false;
+    renderAll();
+  }
+
+  function previewWallpaperAt(nextIdx) {
+    const len = state.wallpapers.length;
+    if (!len) return;
+    const bounded = (nextIdx + len) % len;
+    state.wallpaperSelectedIdx = bounded;
+    state.previewWallpaperId = state.wallpapers[bounded].id;
+    renderWallpaperPicker();
+    drawWallpaper();
+  }
+
+  function applySelectedWallpaper() {
+    const item = state.wallpapers[state.wallpaperSelectedIdx];
+    if (item) {
+      state.activeWallpaperId = item.id;
+      state.previewWallpaperId = "";
+      state.wallpaperOpen = false;
+      showOsd("wallpaper", "WALL", 100, false, item.indexLabel);
+    }
+    renderAll();
+  }
+
+  function cycleWallpaperNext() {
+    const curIdx = state.wallpapers.findIndex(w => w.id === state.activeWallpaperId);
+    const nextItem = state.wallpapers[(curIdx + 1) % state.wallpapers.length];
+    if (nextItem) {
+      state.activeWallpaperId = nextItem.id;
+      state.previewWallpaperId = "";
+      showOsd("wallpaper", "WALL", 100, false, nextItem.indexLabel);
+      renderAll();
+    }
   }
 
   function drawBatteryRing() {
@@ -483,6 +772,10 @@
     if (kind === "layout") {
       icon.classList.add("hidden");
       glyph.classList.add("hidden");
+    } else if (kind === "wallpaper") {
+      icon.classList.remove("hidden");
+      setIcon(icon, "wallpaper");
+      glyph.classList.add("hidden");
     } else if (kind === "mic") {
       icon.classList.remove("hidden");
       setIcon(icon, muted ? "mic-mute" : "mic");
@@ -591,6 +884,10 @@
       renderLauncherResults();
     }
     el("cheatsheet-backdrop").classList.toggle("hidden", !state.sheetOpen);
+    el("wallpaper-backdrop").classList.toggle("hidden", !state.wallpaperOpen);
+    if (state.wallpaperOpen) {
+      renderWallpaperPicker();
+    }
     el("lockscreen").classList.toggle("hidden", !state.lockOpen);
     el("lock-bat-ring-wrap").classList.toggle("hidden", !state.isLaptop);
     el("lock-bat-pct").textContent = `${state.battery}%`;
@@ -644,6 +941,8 @@
     setIcon(el("bar-cc-icon"), "sliders");
     setIcon(el("cc-close-btn"), "close");
     setIcon(el("sheet-close-btn"), "close");
+    setIcon(el("wp-close-btn"), "close");
+    setIcon(el("wp-head-icon"), "wallpaper");
     setIcon(el("cc-bright-icon"), "brightness");
     setIcon(el("cc-prev-btn"), "prev");
     setIcon(el("cc-next-btn"), "next");
@@ -717,6 +1016,7 @@
       renderAll();
     });
 
+    el("cc-wall-btn").addEventListener("click", () => { openWallpaperPicker(); });
     el("cc-shot-btn").addEventListener("click", () => {
       state.ccOpen = false;
       pushToast("Screenshot", "Снимок сохранён", "Скопирован в буфер обмена и открыт в Satty.", false);
@@ -770,6 +1070,42 @@
       }
     });
 
+    // Wallpaper Studio events
+    el("wp-close-btn").addEventListener("click", () => closeWallpaperPicker(true));
+    el("wp-cancel-btn").addEventListener("click", () => closeWallpaperPicker(true));
+    el("wp-apply-btn").addEventListener("click", () => applySelectedWallpaper());
+    el("wp-theme-btn").addEventListener("click", () => { state.isDark = !state.isDark; renderAll(); });
+    el("wallpaper-backdrop").addEventListener("click", e => {
+      if (e.target === el("wallpaper-backdrop")) {
+        closeWallpaperPicker(true);
+      }
+    });
+    el("wp-file-input").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const nextNum = state.wallpapers.length + 1;
+        const idxLabel = nextNum < 10 ? `0${nextNum}` : String(nextNum);
+        const title = file.name.replace(/\.[^.]+$/, "");
+        const customWp = {
+          id: `custom-${Date.now()}`,
+          indexLabel: idxLabel,
+          title,
+          subtitle: "Локальное фото",
+          kind: "image",
+          imageUrl: String(ev.target.result || "")
+        };
+        state.wallpapers.push(customWp);
+        state.wallpaperSelectedIdx = state.wallpapers.length - 1;
+        state.previewWallpaperId = customWp.id;
+        renderWallpaperPicker();
+        drawWallpaper();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
     // Lockscreen
     el("lock-input").addEventListener("input", e => {
       state.lockPass = e.target.value;
@@ -806,6 +1142,8 @@
           renderAll();
         } else if (act === "launcher") {
           openLauncher(false);
+        } else if (act === "wallpaper") {
+          openWallpaperPicker();
         } else if (act === "toast-ru") {
           state.ccOpen = false;
           pushToast(
@@ -847,6 +1185,47 @@
 
     // Global preview keyboard shortcuts
     window.addEventListener("keydown", e => {
+      if (state.wallpaperOpen) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeWallpaperPicker(true);
+          return;
+        }
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applySelectedWallpaper();
+          return;
+        }
+        if (e.key === "ArrowRight" || e.key === "l" || e.key === "L") {
+          e.preventDefault();
+          previewWallpaperAt(state.wallpaperSelectedIdx + 1);
+          return;
+        }
+        if (e.key === "ArrowLeft" || e.key === "h" || e.key === "H") {
+          e.preventDefault();
+          previewWallpaperAt(state.wallpaperSelectedIdx - 1);
+          return;
+        }
+        if (e.key === "ArrowDown" || e.key === "j" || e.key === "J") {
+          e.preventDefault();
+          previewWallpaperAt(state.wallpaperSelectedIdx + 3);
+          return;
+        }
+        if (e.key === "ArrowUp" || e.key === "k" || e.key === "K") {
+          e.preventDefault();
+          previewWallpaperAt(state.wallpaperSelectedIdx - 3);
+          return;
+        }
+        if (e.key >= "1" && e.key <= "9") {
+          const num = parseInt(e.key, 10) - 1;
+          if (num < state.wallpapers.length) {
+            e.preventDefault();
+            previewWallpaperAt(num);
+            return;
+          }
+        }
+      }
+
       if (e.key === "Escape") {
         if (state.launcherOpen || state.ccOpen || state.sheetOpen) {
           state.launcherOpen = false;
@@ -854,6 +1233,12 @@
           state.sheetOpen = false;
           renderAll();
         }
+      } else if (e.altKey && e.shiftKey && e.code === "KeyW") {
+        e.preventDefault();
+        cycleWallpaperNext();
+      } else if (e.altKey && e.code === "KeyW") {
+        e.preventDefault();
+        openWallpaperPicker();
       } else if (e.altKey && e.code === "Space") {
         e.preventDefault();
         openLauncher(false);
@@ -862,6 +1247,7 @@
         state.ccOpen = !state.ccOpen;
         state.launcherOpen = false;
         state.sheetOpen = false;
+        state.wallpaperOpen = false;
         renderAll();
       } else if (e.altKey && e.code === "KeyL") {
         e.preventDefault();
@@ -871,6 +1257,7 @@
         state.sheetOpen = !state.sheetOpen;
         state.ccOpen = false;
         state.launcherOpen = false;
+        state.wallpaperOpen = false;
         renderAll();
       }
     });
@@ -900,6 +1287,8 @@
     state.launcherClipMode = clipMode;
     state.ccOpen = false;
     state.sheetOpen = false;
+    state.wallpaperOpen = false;
+    state.previewWallpaperId = "";
     state.launcherIndex = 0;
     renderAll();
     if (state.launcherOpen) {
@@ -913,6 +1302,8 @@
     state.ccOpen = false;
     state.launcherOpen = false;
     state.sheetOpen = false;
+    state.wallpaperOpen = false;
+    state.previewWallpaperId = "";
     state.lockOpen = true;
     state.lockPass = "";
     el("lock-input").value = "";

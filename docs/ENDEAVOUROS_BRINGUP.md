@@ -123,6 +123,8 @@ Test Quickshell IPC endpoints from Kitty (`SUPER + Enter`):
 ```bash
 qs -c nothing ipc call controlCenter toggle
 qs -c nothing ipc call launcher toggle
+qs -c nothing ipc call wallpaper toggle
+qs -c nothing ipc call wallpaper next
 qs -c nothing ipc call theme toggle
 qs -c nothing ipc call notifications testNormal
 qs -c nothing ipc call notifications testCritical

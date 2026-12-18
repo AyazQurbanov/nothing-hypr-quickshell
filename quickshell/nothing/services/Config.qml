@@ -23,6 +23,7 @@ Singleton {
   property bool launcherClipboardMode: false
   property bool notificationHistoryOpen: false
   property bool cheatsheetOpen: false
+  property bool wallpaperPickerOpen: false
   property bool lockActive: false
 
   function closeAllPopups(): void {
@@ -31,6 +32,7 @@ Singleton {
     launcherClipboardMode = false;
     notificationHistoryOpen = false;
     cheatsheetOpen = false;
+    wallpaperPickerOpen = false;
   }
 
   function toggleControlCenter(): void {
@@ -61,6 +63,12 @@ Singleton {
     const next = !notificationHistoryOpen;
     closeAllPopups();
     notificationHistoryOpen = next;
+  }
+
+  function toggleWallpaperPicker(): void {
+    const next = !wallpaperPickerOpen;
+    closeAllPopups();
+    wallpaperPickerOpen = next;
   }
 
   function toggleTheme(): void {

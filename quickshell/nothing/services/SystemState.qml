@@ -285,6 +285,10 @@ Singleton {
     triggerOsd("layout", "KEYMAP", 100, false, layoutCode);
   }
 
+  function showWallpaperOsd(indexCode: string, title: string): void {
+    triggerOsd("wallpaper", "WALL", 100, false, indexCode);
+  }
+
   Connections {
     target: HyprService
     function onLayoutSwitched(layoutCode) {

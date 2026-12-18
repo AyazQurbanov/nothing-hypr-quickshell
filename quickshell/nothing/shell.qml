@@ -36,6 +36,7 @@ ShellRoot {
   // Focused-monitor overlay surfaces (singletons/overlays, zero duplicate daemons)
   ControlCenter {}
   Launcher {}
+  WallpaperPicker {}
   NotificationOverlay {}
   OsdOverlay {}
   KeybindSheet {}
@@ -151,6 +152,27 @@ ShellRoot {
 
     function setDark(dark: bool): void {
       Theme.setDark(dark);
+    }
+  }
+
+  IpcHandler {
+    target: "wallpaper"
+
+    function toggle(): void {
+      Config.toggleWallpaperPicker();
+    }
+
+    function next(): void {
+      WallpaperService.cycleNext();
+    }
+
+    function set(id: string): void {
+      WallpaperService.applyById(id);
+    }
+
+    function close(): void {
+      WallpaperService.clearPreview();
+      Config.wallpaperPickerOpen = false;
     }
   }
 }

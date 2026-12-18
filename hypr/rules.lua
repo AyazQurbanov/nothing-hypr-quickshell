@@ -39,6 +39,7 @@ hl.window_rule({
 -- Quickshell layer surfaces (solid OLED monochrome, zero background blur haze)
 local quickshell_layers = {
   { name = "qs-wallpaper", namespace = "^nothing-wallpaper$", no_anim = true },
+  { name = "qs-wallpaper-picker", namespace = "^nothing-wallpaper-picker$", no_anim = false },
   { name = "qs-bar", namespace = "^nothing-bar$", no_anim = false },
   { name = "qs-control-center", namespace = "^nothing-control-center$", no_anim = false },
   { name = "qs-launcher", namespace = "^nothing-launcher$", no_anim = false },
