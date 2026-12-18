@@ -1,0 +1,59 @@
+# Official Arch Linux / EndeavourOS packages (pacman)
+# Verify with: pacman -Si <pkg> before installing.
+
+# Core Wayland & Hyprland (0.55+/0.56+ Lua API)
+hyprland
+hyprland-guiutils
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+hyprlock
+hypridle
+
+# Quickshell & Qt6 stack
+quickshell
+qt6-declarative
+qt6-svg
+qt6-wayland
+qt6ct
+
+# Audio & MPRIS media
+pipewire
+wireplumber
+pipewire-pulse
+pipewire-alsa
+playerctl
+
+# Laptop / power / display hardware
+brightnessctl
+upower
+power-profiles-daemon
+
+# Network & Bluetooth
+networkmanager
+nm-connection-editor
+bluez
+bluez-utils
+
+# Clipboard, screenshots & notifications CLI
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+libnotify
+
+# Terminal, file manager & monochrome UI utilities
+kitty
+thunar
+pavucontrol
+adw-gtk-theme
+jq
+curl
+python
+
+# Cyrillic-safe OFL typography (zero proprietary NDot/NType fonts)
+inter-font
+ttf-jetbrains-mono-nerd
+noto-fonts
+noto-fonts-emoji

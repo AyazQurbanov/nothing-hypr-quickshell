@@ -1,0 +1,35 @@
+# Local overrides & secrets
+.env
+.env.*
+*.local.*
+*.secret
+*.pem
+*.key
+secrets/
+local-overrides/
+
+# OS & editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+*.swo
+.vscode/settings.json
+
+# Generated caches & previews
+__pycache__/
+*.pyc
+.cache/
+*.log
+*.tmp
+dist/
+node_modules/
+
+# Heavy personal media (keep only small curated repo assets)
+wallpapers/private/
+*.mp4
+*.mkv
+*.iso
+
+# Antigravity scratch
+.agents/scratch/

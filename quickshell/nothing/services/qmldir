@@ -1,0 +1,9 @@
+module nothing.services
+singleton Config 1.0 Config.qml
+singleton MockState 1.0 MockState.qml
+singleton HyprService 1.0 HyprService.qml
+singleton AudioService 1.0 AudioService.qml
+singleton NetworkService 1.0 NetworkService.qml
+singleton BluetoothService 1.0 BluetoothService.qml
+singleton SysStatsService 1.0 SysStatsService.qml
+singleton SystemState 1.0 SystemState.qml

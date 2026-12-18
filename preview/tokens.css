@@ -1,0 +1,107 @@
+/* Auto-generated from theme/tokens.json by scripts/sync_tokens.py — do not edit manually. */
+
+:root,
+[data-theme="dark"] {
+  --color-bg-void: #000000;
+  --color-bg-base: #0A0A0A;
+  --color-bg-surface: #141414;
+  --color-bg-elevated: #1C1C1E;
+  --color-bg-pressed: #262629;
+  --color-border-hairline: #2A2A2D;
+  --color-border-strong: #3F3F44;
+  --color-border-active: #E5E5EA;
+  --color-border-inactive: #2A2A2D;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #B3B3B8;
+  --color-text-muted: #76767C;
+  --color-text-inverted: #000000;
+  --color-accent-red: #D71921;
+  --color-accent-red-hover: #E62A32;
+  --color-accent-red-dim: #3A1012;
+  --color-glyph-active: #FFFFFF;
+  --color-glyph-inactive: #262629;
+  --color-dot-grid: #1F1F22;
+  --color-status-ok: #E5E5EA;
+  --color-status-warn: #D9A441;
+  --color-status-error: #D71921;
+  --color-scrim: rgba(0, 0, 0, 0.78);
+
+  --font-display-dot: 'Doto', 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', 'Noto Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Symbols Nerd Font Mono', monospace;
+
+  --size-micro: 10px;
+  --size-label: 11px;
+  --size-body: 13px;
+  --size-title: 16px;
+  --size-heading: 22px;
+  --size-clock-bar: 13px;
+  --size-clock-lock: 120px;
+  --tracking-micro: 1.2px;
+  --tracking-label: 0.6px;
+  --tracking-display: 1.5px;
+  --tracking-body: 0px;
+
+  --radius-none: 0px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-xxl: 32px;
+
+  --shell-bar-height: 38px;
+  --shell-bar-outer-margin: 8px;
+  --shell-bar-gap: 8px;
+  --shell-panel-width: 360px;
+  --shell-launcher-width: 620px;
+  --shell-notification-width: 360px;
+  --shell-osd-width: 264px;
+  --shell-border-width: 1px;
+  --shell-window-gap-in: 5px;
+  --shell-window-gap-out: 10px;
+  --shell-window-radius: 16px;
+
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-normal: 240ms;
+  --dur-slow: 360ms;
+  --ease-mechanical: cubic-bezier(0.22, 1.0, 0.36, 1.0);
+  --ease-snappy: cubic-bezier(0.3, 0.0, 0.2, 1.0);
+  --ease-exit: cubic-bezier(0.4, 0.0, 1.0, 1.0);
+  --dot-matrix-opacity: 0.22;
+}
+
+[data-theme="light"] {
+  --color-bg-void: #FFFFFF;
+  --color-bg-base: #F4F4F4;
+  --color-bg-surface: #EAEAEB;
+  --color-bg-elevated: #FFFFFF;
+  --color-bg-pressed: #DCDCE0;
+  --color-border-hairline: #D0D0D5;
+  --color-border-strong: #A1A1A8;
+  --color-border-active: #0A0A0A;
+  --color-border-inactive: #D0D0D5;
+  --color-text-primary: #0A0A0A;
+  --color-text-secondary: #48484D;
+  --color-text-muted: #71717A;
+  --color-text-inverted: #FFFFFF;
+  --color-accent-red: #D71921;
+  --color-accent-red-hover: #B9151C;
+  --color-accent-red-dim: #F8DADB;
+  --color-glyph-active: #0A0A0A;
+  --color-glyph-inactive: #D6D6DB;
+  --color-dot-grid: #DCDCDE;
+  --color-status-ok: #141414;
+  --color-status-warn: #A16E16;
+  --color-status-error: #D71921;
+  --color-scrim: rgba(244, 244, 244, 0.80);
+}

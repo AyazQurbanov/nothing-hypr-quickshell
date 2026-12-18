@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nothing OS 3/4 · Hyprland + Quickshell Dry-Run Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="desktop" class="desktop">
+    <!-- Procedural Nothing OS Wallpaper (mirrors Wallpaper.qml) -->
+    <canvas id="wallpaper-canvas" class="wallpaper-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Modular Top Bar (mirrors TopBar.qml) -->
+    <header class="top-bar" aria-label="Quickshell Top Bar">
+      <div class="bar-left">
+        <div class="bar-capsule ws-capsule" id="ws-capsule" role="tablist" aria-label="Workspaces"></div>
+        <div class="bar-capsule window-capsule" id="active-window-pill">kitty — hyprland.lua</div>
+      </div>
+
+      <div class="bar-center">
+        <div class="bar-capsule center-capsule">
+          <span id="bar-clock" class="dot-display bar-clock">23:46</span>
+          <span class="sep-dot" aria-hidden="true"></span>
+          <span id="bar-date" class="mono-micro bar-date">FRI · 18 DEC</span>
+          <span class="bar-divider" aria-hidden="true"></span>
+          <button id="bar-media-btn" class="bar-media-btn" type="button" title="Play / Pause MPRIS">
+            <span id="bar-media-dot" class="media-dot playing"></span>
+            <span id="bar-media-title" class="bar-media-title">Glyph Pulse (Extended)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bar-right">
+        <button id="bar-layout-btn" class="pill-btn bar-pill dot-display" type="button" title="Switch EN / RU layout">EN</button>
+
+        <div class="bar-capsule status-capsule">
+          <span id="bar-wifi-icon" class="icon-slot" title="Wi-Fi"></span>
+          <span id="bar-bt-icon" class="icon-slot" title="Bluetooth"></span>
+
+          <button id="bar-audio-btn" class="inline-status-btn" type="button" title="Mute / Scroll to adjust volume">
+            <span id="bar-vol-icon" class="icon-slot"></span>
+            <span id="bar-vol-val" class="dot-display status-num">64</span>
+            <span id="bar-audio-red-dot" class="red-dot hidden" data-red-focal="audio-mute"></span>
+          </button>
+
+          <span id="bar-bat-wrap" class="bar-bat-wrap">
+            <span class="bar-divider" aria-hidden="true"></span>
+            <span id="bar-bat-icon" class="icon-slot"></span>
+            <span id="bar-bat-val" class="dot-display status-num">82%</span>
+          </span>
+        </div>
+
+        <button id="bar-cc-btn" class="pill-btn bar-pill cc-trigger" type="button" title="Control Center (SUPER+N)">
+          <span id="bar-cc-icon" class="icon-slot"></span>
+          <span id="bar-cc-red-dot" class="red-dot hidden" data-red-focal="cc-alert"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Simulated Hyprland Tiling Stage (shows 1px border, 16px rounding, Kitty theme & RU/EN legibility) -->
+    <main class="hypr-stage" id="hypr-stage">
+      <section class="tiled-window active-window" id="kitty-window" aria-label="Kitty Terminal Preview">
+        <div class="kitty-tabbar">
+          <span class="kitty-tab active">1: hyprland.lua</span>
+          <span class="kitty-sep">·</span>
+          <span class="kitty-tab">2: quickshell</span>
+          <span class="kitty-hint">SUPER+Q CLOSE · 1PX HAIRLINE</span>
+        </div>
+        <div class="kitty-body">
+          <div class="term-line"><span class="term-prompt">ayaz@endeavour</span> <span class="term-path">~/dotfiles</span> <span class="term-cmd">$ python scripts/sync_tokens.py --check</span></div>
+          <div class="term-line term-ok">[OK] hypr/colors.lua · quickshell/nothing/theme/tokens.json · kitty/nothing.conf · preview/tokens.css</div>
+          <div class="term-line term-ok">Token check PASSED: all 7 generated file(s) match theme/tokens.json.</div>
+          <div class="term-line">&nbsp;</div>
+          <div class="term-line"><span class="term-prompt">ayaz@endeavour</span> <span class="term-path">~/dotfiles</span> <span class="term-cmd">$ echo "Проверка кириллицы: Интер + JetBrains Mono · EN/RU"</span></div>
+          <div class="term-line term-fg">Проверка кириллицы: Интер + JetBrains Mono · EN/RU</div>
+          <div class="term-line">&nbsp;</div>
+          <div class="term-line"><span class="term-prompt">ayaz@endeavour</span> <span class="term-path">~/dotfiles</span> <span class="term-cmd">$ hyprctl version | head -n 1</span></div>
+          <div class="term-line term-muted">Hyprland 0.56.0 built from branch main (Lua config API active)</div>
+          <div class="term-line"><span class="term-prompt">ayaz@endeavour</span> <span class="term-path">~/dotfiles</span> <span class="term-cursor"></span></div>
+        </div>
+      </section>
+
+      <section class="tiled-window side-window" id="spec-window" aria-label="Design Spec Card">
+        <div class="spec-header">
+          <span class="mono-micro">( NOTHING OS 3/4 · SYSTEM SPEC )</span>
+          <span class="mono-micro">HYPR 0.56 LUA</span>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-tile">
+            <span class="mono-micro">DISPLAY FONT</span>
+            <span class="dot-display spec-kpi">DOTO · 01–09</span>
+            <span class="spec-sub">Строго латиница и цифры</span>
+          </div>
+          <div class="spec-tile">
+            <span class="mono-micro">CYRILLIC UI</span>
+            <span class="spec-kpi-sans">Интер + Mono</span>
+            <span class="spec-sub">Авто-переключение без tofu</span>
+          </div>
+          <div class="spec-tile">
+            <span class="mono-micro">GEOMETRY</span>
+            <span class="dot-display spec-kpi">1PX · R16/28</span>
+            <span class="spec-sub">outer = inner + padding</span>
+          </div>
+          <div class="spec-tile">
+            <span class="mono-micro">HARDWARE MODE</span>
+            <span id="spec-hw-val" class="dot-display spec-kpi">LAPTOP</span>
+            <span id="spec-hw-sub" class="spec-sub">Battery + Backlight active</span>
+          </div>
+        </div>
+        <div class="spec-footer">
+          <span>Нажми <code>Alt+C</code> (Control Center), <code>Alt+Space</code> (Launcher), <code>Alt+L</code> (Lock), <code>Alt+/</code> (Keybinds) или кликай по док-панели внизу.</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Control Center Drawer (mirrors ControlCenter.qml) -->
+    <aside id="control-center" class="nothing-card dot-grid-bg control-center hidden" aria-label="Control Center">
+      <div class="cc-header">
+        <span class="mono-micro">( CONTROL · OS )</span>
+        <div class="cc-header-actions">
+          <button id="cc-caffeine-btn" class="pill-btn mini-pill" type="button">CAFFEINE</button>
+          <button id="cc-close-btn" class="pill-btn icon-only ghost" type="button" aria-label="Close Control Center"></button>
+        </div>
+      </div>
+
+      <div class="cc-toggle-grid">
+        <button id="cc-wifi-tile" class="tile-btn active" type="button">
+          <span class="tile-icon" data-icon="wifi"></span>
+          <span class="tile-text">
+            <span class="tile-title">Wi-Fi</span>
+            <span id="cc-wifi-sub" class="tile-sub">NOTHING-5G</span>
+          </span>
+        </button>
+
+        <button id="cc-bt-tile" class="tile-btn active" type="button">
+          <span class="tile-icon" data-icon="bluetooth"></span>
+          <span class="tile-text">
+            <span class="tile-title">Bluetooth</span>
+            <span id="cc-bt-sub" class="tile-sub">Ear (a)</span>
+          </span>
+        </button>
+
+        <button id="cc-dnd-tile" class="tile-btn" type="button">
+          <span class="tile-icon" data-icon="bell"></span>
+          <span class="tile-text">
+            <span class="tile-title">DND</span>
+            <span id="cc-dnd-sub" class="tile-sub">Уведомления</span>
+          </span>
+          <span id="cc-dnd-red-dot" class="red-dot hidden" data-red-focal="dnd"></span>
+        </button>
+
+        <button id="cc-theme-tile" class="tile-btn" type="button">
+          <span class="tile-icon" data-icon="moon"></span>
+          <span class="tile-text">
+            <span id="cc-theme-title" class="tile-title">OLED Dark</span>
+            <span id="cc-theme-sub" class="tile-sub">Ночная тема</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="nothing-card elevated cc-sliders">
+        <div class="slider-block">
+          <div class="slider-head">
+            <span id="cc-vol-icon" class="icon-slot"></span>
+            <span class="mono-micro slider-label">VOLUME</span>
+            <span id="cc-vol-pct" class="dot-display slider-val">64%</span>
+          </div>
+          <div id="cc-vol-glyph" class="glyph-bar interactive" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" tabindex="0"></div>
+        </div>
+
+        <div id="cc-bright-block" class="slider-block">
+          <div class="slider-head">
+            <span id="cc-bright-icon" class="icon-slot"></span>
+            <span class="mono-micro slider-label">BRIGHTNESS</span>
+            <span id="cc-bright-pct" class="dot-display slider-val">78%</span>
+          </div>
+          <div id="cc-bright-glyph" class="glyph-bar interactive" role="slider" aria-label="Brightness" aria-valuemin="5" aria-valuemax="100" aria-valuenow="78" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="nothing-card elevated dot-grid-bg cc-media">
+        <div class="cc-media-top">
+          <div class="cc-media-meta">
+            <span id="cc-media-state" class="mono-micro">NOW PLAYING</span>
+            <div id="cc-media-title" class="cc-media-title">Glyph Pulse (Extended)</div>
+            <div id="cc-media-artist" class="cc-media-artist">Nothing Sound Lab</div>
+          </div>
+          <div class="cc-media-controls">
+            <button id="cc-prev-btn" class="pill-btn circle-btn" type="button" aria-label="Previous"></button>
+            <button id="cc-play-btn" class="pill-btn circle-btn primary active" type="button" aria-label="Play Pause"></button>
+            <button id="cc-next-btn" class="pill-btn circle-btn" type="button" aria-label="Next"></button>
+          </div>
+        </div>
+        <div id="cc-media-glyph" class="glyph-bar slim"></div>
+      </div>
+
+      <div class="cc-stats-row">
+        <div class="nothing-card elevated stat-tile">
+          <span class="mono-micro">CPU</span>
+          <span id="cc-cpu-val" class="dot-display stat-num">28%</span>
+        </div>
+        <div class="nothing-card elevated stat-tile">
+          <span class="mono-micro">RAM</span>
+          <span id="cc-ram-val" class="dot-display stat-num">46%</span>
+        </div>
+        <div class="nothing-card elevated stat-tile">
+          <span class="mono-micro">TEMP</span>
+          <span id="cc-temp-val" class="dot-display stat-num">51C</span>
+        </div>
+      </div>
+
+      <div class="cc-actions-row">
+        <button id="cc-shot-btn" class="pill-btn action-pill" type="button">Снимок</button>
+        <button id="cc-lock-btn" class="pill-btn action-pill" type="button">Блок</button>
+        <button id="cc-power-btn" class="pill-btn icon-only danger" type="button" title="Power action"></button>
+      </div>
+    </aside>
+
+    <!-- Notification Stack (mirrors NotificationOverlay.qml) -->
+    <section id="notifications-stack" class="notifications-stack" aria-label="Notifications"></section>
+
+    <!-- App Launcher Modal (mirrors Launcher.qml) -->
+    <div id="launcher-backdrop" class="modal-backdrop hidden">
+      <section id="launcher-modal" class="nothing-card launcher-modal" role="dialog" aria-label="App Launcher">
+        <div class="launcher-search-box">
+          <span id="launcher-prompt" class="launcher-prompt">&gt;</span>
+          <input id="launcher-input" class="launcher-input" type="text" placeholder="Поиск приложений, =калькулятор, >команда..." autocomplete="off">
+          <span id="launcher-layout" class="mono-micro">EN</span>
+        </div>
+        <div id="launcher-results" class="launcher-results" role="listbox"></div>
+        <div class="launcher-divider"></div>
+        <div class="launcher-footer">
+          <span class="mono-micro">ESC CLOSE · TAB APPS/CLIP · ENTER RUN</span>
+          <span id="launcher-count" class="mono-micro">0 ITEMS</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Keybind Cheat Sheet Overlay (mirrors KeybindSheet.qml) -->
+    <div id="cheatsheet-backdrop" class="modal-backdrop hidden">
+      <section class="nothing-card dot-grid-bg cheatsheet-modal" role="dialog" aria-label="Keybind Cheat Sheet">
+        <div class="cc-header">
+          <span class="mono-micro">( KEYBIND MATRIX · HYPRLAND LUA )</span>
+          <button id="sheet-close-btn" class="pill-btn icon-only ghost" type="button" aria-label="Close Keybinds"></button>
+        </div>
+        <div id="cheatsheet-body" class="cheatsheet-body"></div>
+        <div class="sheet-footer mono-micro">PRESS ESC TO CLOSE</div>
+      </section>
+    </div>
+
+    <!-- Bottom OSD Pill (mirrors OsdOverlay.qml) -->
+    <div id="osd-pill" class="nothing-card osd-pill hidden" role="status" aria-live="polite">
+      <span id="osd-red-dot" class="red-dot hidden" data-red-focal="osd-mute"></span>
+      <span id="osd-icon" class="icon-slot"></span>
+      <span id="osd-label" class="mono-micro">VOL</span>
+      <div id="osd-glyph" class="glyph-bar slim osd-bar"></div>
+      <span id="osd-value" class="dot-display osd-value">64%</span>
+    </div>
+
+    <!-- Lockscreen Overlay (mirrors LockView.qml) -->
+    <section id="lockscreen" class="lockscreen hidden" aria-label="Lockscreen">
+      <div class="lock-top mono-micro">
+        <span>( NOTHING OS · LOCKED )</span>
+        <span class="bar-divider"></span>
+        <span id="lock-layout">EN</span>
+      </div>
+      <div class="lock-center">
+        <div class="lock-clock dot-display">
+          <div id="lock-hours">23</div>
+          <div id="lock-minutes">46</div>
+        </div>
+        <div id="lock-date" class="lock-date-pill">Пятница, 18 декабря</div>
+        <div id="lock-bat-ring-wrap" class="lock-bat-ring">
+          <canvas id="lock-bat-canvas" width="76" height="76"></canvas>
+          <span id="lock-bat-pct" class="dot-display lock-bat-pct">82%</span>
+        </div>
+        <form id="lock-form" class="lock-form">
+          <div id="lock-pass-capsule" class="lock-pass-capsule">
+            <div id="lock-dots" class="lock-dots"></div>
+            <span id="lock-placeholder" class="mono-micro">ENTER PASSCODE (OR CLICK UNLOCK)</span>
+            <input id="lock-input" class="lock-hidden-input" type="password" autocomplete="off" aria-label="Passcode">
+          </div>
+          <div class="lock-actions">
+            <button id="lock-fail-btn" class="pill-btn mini-pill" type="button">Test Error</button>
+            <button id="lock-unlock-btn" class="pill-btn mini-pill active" type="submit">Unlock</button>
+          </div>
+          <div id="lock-status" class="mono-micro lock-status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Windows Dry-Run Simulator Dock -->
+    <nav class="dryrun-dock" aria-label="Windows Dry-Run Controls">
+      <span class="mono-micro dock-tag">DRY-RUN</span>
+      <span id="red-budget-pill" class="budget-pill">RED · 1/3</span>
+      <button class="dock-btn" data-act="cc" type="button">Control</button>
+      <button class="dock-btn" data-act="launcher" type="button">Launcher</button>
+      <button class="dock-btn" data-act="toast-ru" type="button">+RU Toast</button>
+      <button class="dock-btn" data-act="toast-crit" type="button">+Critical</button>
+      <button class="dock-btn" data-act="osd-mic" type="button">Mic Mute</button>
+      <button class="dock-btn" data-act="layout" type="button">EN/RU</button>
+      <button class="dock-btn" data-act="lock" type="button">Lock</button>
+      <button class="dock-btn" data-act="sheet" type="button">Keys</button>
+      <button class="dock-btn" data-act="theme" type="button">Dark/Light</button>
+      <button class="dock-btn" data-act="hw" type="button">Laptop/PC</button>
+    </nav>
+  </div>
+
+  <script src="tokens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
